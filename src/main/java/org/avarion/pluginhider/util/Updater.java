@@ -25,15 +25,14 @@ public class Updater {
     }
 
     public static @Nullable Version getLatestVersion(int pluginId) {
-        URL url;
         try {
-            url = new URI("https://api.spigotmc.org/legacy/update.php?resource=" + pluginId).toURL();
+            URL url = new URI("https://api.spigotmc.org/legacy/update.php?resource=" + pluginId).toURL();
 
-            InputStream inputStream = url.openStream();
-            Scanner scanner = new Scanner(inputStream);
-
-            if (scanner.hasNext()) {
-                return new Version(scanner.next());
+            try (InputStream inputStream = url.openStream();
+                 Scanner scanner = new Scanner(inputStream)) {
+                if (scanner.hasNext()) {
+                    return new Version(scanner.next());
+                }
             }
         } catch (URISyntaxException | IOException e) {
             Bukkit.getLogger().warning("Couldn't fetch latest version information from SpigotMC: " + e.getMessage());

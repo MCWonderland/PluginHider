@@ -3,6 +3,7 @@ package org.avarion.pluginhider.util;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
@@ -57,7 +58,7 @@ public class LRUCache<K, V> implements Map<K, V> {
     }
 
     public @NotNull Set<K> keySet() {
-        return cache.keySet();
+        return Collections.unmodifiableSet(cache.keySet());
     }
 
     @Override
