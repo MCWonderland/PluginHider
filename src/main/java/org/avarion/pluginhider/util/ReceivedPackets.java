@@ -34,8 +34,9 @@ public class ReceivedPackets {
     private void asString(final @NotNull net.kyori.adventure.text.TextComponent line, final @NotNull StringBuilder sb) {
         sb.append(line.content());
         for (var component : line.children()) {
-            assert component instanceof net.kyori.adventure.text.TextComponent;
-            asString((net.kyori.adventure.text.TextComponent) component, sb);
+            if (component instanceof net.kyori.adventure.text.TextComponent textComponent) {
+                asString(textComponent, sb);
+            }
         }
     }
 

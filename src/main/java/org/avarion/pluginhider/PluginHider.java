@@ -14,9 +14,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 
 public class PluginHider extends JavaPlugin {
-    public static PluginHider inst = null;
-    public static Logger logger = null;
-    public static Config config = null;
+    public static volatile PluginHider inst = null;
+    public static volatile Logger logger = null;
+    public static volatile Config config = null;
 
     public final Version currentVersion = new Version(getDescription().getVersion());
 

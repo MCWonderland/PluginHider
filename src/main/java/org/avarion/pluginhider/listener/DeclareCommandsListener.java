@@ -79,7 +79,9 @@ public class DeclareCommandsListener extends PacketListenerAbstract {
 
         final int oldRedirectIndex = node.getRedirectNodeIndex();
         final Node redirectedNode = data.nodes.get(oldRedirectIndex);
-        assert redirectedNode != null;
+        if (redirectedNode == null) {
+            return;
+        }
 
         Integer newRedirectIndex = data.indexTranslations.get(oldRedirectIndex);
         if (newRedirectIndex != null) {
